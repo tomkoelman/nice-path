@@ -33,6 +33,12 @@ def test_resolves_dotdot():
     assert nice_path(p) == "~/b"
 
 
+def test_home_is_root(monkeypatch):
+    monkeypatch.setenv("HOME", "/")
+    assert nice_path("/usr/bin") == str(Path("/usr/bin").resolve())
+    assert nice_path("/") == "/"
+
+
 def test_symlinked_home(tmp_path, monkeypatch):
     real_home = tmp_path / "real_home"
     (real_home / "docs").mkdir(parents=True)
