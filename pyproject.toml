@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Tom Koelman", email = "tkoelman@xs4all.nl" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = []
 classifiers = [
     "Programming Language :: Python :: 3",
